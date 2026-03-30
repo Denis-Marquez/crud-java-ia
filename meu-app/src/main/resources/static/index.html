@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task App - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">✦</span>
+                    <h1>Task App</h1>
+                </div>
+                <div class="header-links">
+                    <a href="/swagger-ui.html" target="_blank" class="btn-swagger" title="Abrir Swagger UI">
+                        <span>📄</span> API Docs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container">
+        <!-- Formulário de criação -->
+        <section class="card form-card">
+            <h2 class="section-title">
+                <span class="icon">➕</span>
+                Nova Tarefa
+            </h2>
+            <form id="taskForm" class="task-form">
+                <div class="form-group">
+                    <label for="title">Título <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Ex: Estudar Spring Boot..."
+                        required
+                        maxlength="255"
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="description">Descrição</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Detalhes sobre a tarefa (opcional)..."
+                        rows="3"
+                        maxlength="1000"
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="btnSubmit">
+                    <span class="btn-text">Criar Tarefa</span>
+                    <span class="btn-loading" style="display:none;">Salvando...</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Filtros e Estatísticas -->
+        <section class="stats-bar">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number stat-pending" id="pendingCount">0</span>
+                    <span class="stat-label">Pendentes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number stat-done" id="doneCount">0</span>
+                    <span class="stat-label">Concluídas</span>
+                </div>
+            </div>
+            <div class="filters">
+                <button class="btn-filter active" data-filter="all">Todas</button>
+                <button class="btn-filter" data-filter="pending">Pendentes</button>
+                <button class="btn-filter" data-filter="completed">Concluídas</button>
+            </div>
+        </section>
+
+        <!-- Lista de Tasks -->
+        <section class="card">
+            <div id="taskList" class="task-list">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando tarefas...</p>
+                </div>
+            </div>
+
+            <!-- Estado vazio -->
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <div class="empty-icon">📋</div>
+                <h3>Nenhuma tarefa encontrada</h3>
+                <p>Crie sua primeira tarefa usando o formulário acima!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="toast" style="display:none;">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>Task App &copy; 2025 — Spring Boot 3.x + SQLite + Vanilla JS</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
